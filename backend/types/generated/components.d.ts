@@ -1,119 +1,119 @@
-import type { Schema, Attribute } from '@strapi/strapi';
+import type { Schema, Struct } from '@strapi/strapi';
 
-export interface ProjectsSubProject extends Schema.Component {
-  collectionName: 'components_projects_sub_projects';
+export interface GeneralTestimonial extends Struct.ComponentSchema {
+  collectionName: 'components_general_testimonials';
   info: {
-    displayName: 'Sub-Project';
-    icon: 'layer';
     description: '';
+    displayName: 'Testimonial';
+    icon: 'emotionHappy';
   };
   attributes: {
-    image: Attribute.Media<'images'> & Attribute.Required;
-    title: Attribute.String;
-    description: Attribute.Text;
+    comment: Schema.Attribute.Text;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
-export interface ProjectsObjectives extends Schema.Component {
-  collectionName: 'components_projects_objectives';
-  info: {
-    displayName: 'Objectives';
-    icon: 'check';
-  };
-  attributes: {
-    text: Attribute.String & Attribute.Required;
-  };
-}
-
-export interface ProjectsMember extends Schema.Component {
-  collectionName: 'components_projects_members';
-  info: {
-    displayName: 'Member';
-    icon: 'shield';
-  };
-  attributes: {
-    image: Attribute.Media<'images'>;
-    name: Attribute.String & Attribute.Required;
-    designation: Attribute.String;
-  };
-}
-
-export interface ProjectsKeyFeatures extends Schema.Component {
-  collectionName: 'components_projects_key_features';
-  info: {
-    displayName: 'Key Features';
-    icon: 'grid';
-    description: '';
-  };
-  attributes: {
-    title: Attribute.String & Attribute.Required;
-    description: Attribute.Text;
-  };
-}
-
-export interface ProjectsImpact extends Schema.Component {
-  collectionName: 'components_projects_impacts';
-  info: {
-    displayName: 'Impact';
-    icon: 'plus';
-    description: '';
-  };
-  attributes: {
-    title: Attribute.String & Attribute.Required;
-    description: Attribute.Text;
-    metrics: Attribute.Component<'projects.impact-metrics', true>;
-  };
-}
-
-export interface ProjectsImpactMetrics extends Schema.Component {
-  collectionName: 'components_projects_impact_metrics';
-  info: {
-    displayName: 'Impact Metrics';
-    icon: 'chartPie';
-  };
-  attributes: {
-    metric: Attribute.String & Attribute.Required;
-    description: Attribute.String & Attribute.Required;
-  };
-}
-
-export interface ProjectsImageSlide extends Schema.Component {
+export interface ProjectsImageSlide extends Struct.ComponentSchema {
   collectionName: 'components_projects_image_slides';
   info: {
     displayName: 'Image Slide';
     icon: 'slideshow';
   };
   attributes: {
-    image: Attribute.Media<'images'> & Attribute.Required;
-    title: Attribute.String;
-    description: Attribute.String;
+    description: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
   };
 }
 
-export interface GeneralTestimonial extends Schema.Component {
-  collectionName: 'components_general_testimonials';
+export interface ProjectsImpact extends Struct.ComponentSchema {
+  collectionName: 'components_projects_impacts';
   info: {
-    displayName: 'Testimonial';
-    icon: 'emotionHappy';
     description: '';
+    displayName: 'Impact';
+    icon: 'plus';
   };
   attributes: {
-    name: Attribute.String & Attribute.Required;
-    comment: Attribute.Text;
+    description: Schema.Attribute.Text;
+    metrics: Schema.Attribute.Component<'projects.impact-metrics', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
-declare module '@strapi/types' {
-  export module Shared {
-    export interface Components {
-      'projects.sub-project': ProjectsSubProject;
-      'projects.objectives': ProjectsObjectives;
-      'projects.member': ProjectsMember;
-      'projects.key-features': ProjectsKeyFeatures;
+export interface ProjectsImpactMetrics extends Struct.ComponentSchema {
+  collectionName: 'components_projects_impact_metrics';
+  info: {
+    displayName: 'Impact Metrics';
+    icon: 'chartPie';
+  };
+  attributes: {
+    description: Schema.Attribute.String & Schema.Attribute.Required;
+    metric: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProjectsKeyFeatures extends Struct.ComponentSchema {
+  collectionName: 'components_projects_key_features';
+  info: {
+    description: '';
+    displayName: 'Key Features';
+    icon: 'grid';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProjectsMember extends Struct.ComponentSchema {
+  collectionName: 'components_projects_members';
+  info: {
+    displayName: 'Member';
+    icon: 'shield';
+  };
+  attributes: {
+    designation: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProjectsObjectives extends Struct.ComponentSchema {
+  collectionName: 'components_projects_objectives';
+  info: {
+    displayName: 'Objectives';
+    icon: 'check';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ProjectsSubProject extends Struct.ComponentSchema {
+  collectionName: 'components_projects_sub_projects';
+  info: {
+    description: '';
+    displayName: 'Sub-Project';
+    icon: 'layer';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
+  };
+}
+
+declare module '@strapi/strapi' {
+  export namespace Public {
+    export interface ComponentSchemas {
+      'general.testimonial': GeneralTestimonial;
+      'projects.image-slide': ProjectsImageSlide;
       'projects.impact': ProjectsImpact;
       'projects.impact-metrics': ProjectsImpactMetrics;
-      'projects.image-slide': ProjectsImageSlide;
-      'general.testimonial': GeneralTestimonial;
+      'projects.key-features': ProjectsKeyFeatures;
+      'projects.member': ProjectsMember;
+      'projects.objectives': ProjectsObjectives;
+      'projects.sub-project': ProjectsSubProject;
     }
   }
 }

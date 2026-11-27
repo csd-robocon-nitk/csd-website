@@ -1,6 +1,7 @@
 module.exports = [
   'strapi::logger',
   'strapi::errors',
+  'global::v4-compat',
   'strapi::security',
   'strapi::cors',
   'strapi::poweredBy',
