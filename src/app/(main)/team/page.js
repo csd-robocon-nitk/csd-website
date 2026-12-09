@@ -28,9 +28,18 @@ async function TeamPage({ searchParams }) {
   }
 
   const people = await res.json();
-  const people_data = await people.data;
+  const people_data = (await people.data) || [];
 
-  const data = people_data.filter((item) => {
+  const sorted_people = [...people_data].sort((a, b) => {
+    const ra = a.attributes?.rank;
+    const rb = b.attributes?.rank;
+    if (ra == null && rb == null) return 0;
+    if (ra == null) return 1;
+    if (rb == null) return -1;
+    return Number(ra) - Number(rb);
+  });
+
+  const data = sorted_people.filter((item) => {
     if (type === 'staff') {
       return item.attributes.type === 'staff' || item.attributes.type === 'upskilled_staff';
     }
