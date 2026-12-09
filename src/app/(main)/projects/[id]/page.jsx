@@ -30,6 +30,12 @@ export default async function ProjectDetail({ params }) {
 	)
 	let resData = await res.json()
 	let project = resData.data.attributes
+	const titleLower = (project.title || "").toLowerCase()
+	if (titleLower.includes("e-mobility")) {
+		redirect("/projects/e-mobility")
+	} else if (titleLower.includes("switched reluctance motor") || titleLower.includes("srm")) {
+		redirect("/projects/SRM")
+	}
 	const { slides, cover_image, full_description, objectives, external_link, title, key_features, impact, team, external_team, testimonials, sub_projects } = project
 
 	const image_url = `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${cover_image?.data.attributes.url}`
