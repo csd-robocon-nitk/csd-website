@@ -9,31 +9,36 @@ import { useState, useEffect } from "react"
 export default function Slides ({ slides }) {
     let [ currentSlide, setCurrentSlide ] = useState(0)
     useEffect(() => {
+        if (!slides?.length) return
         const interval = setInterval(() => {
             setCurrentSlide(prev => (prev + 1) % slides.length)
         }, 4000)
 
         return () => clearInterval(interval)
-    }, [slides.length])
+    }, [slides?.length])
+
+    if (!slides?.length) return null
+    const slide = slides[currentSlide] || slides[0]
 
     return (
         <div className="relative">
             <div className="relative aspect-[16/9] overflow-hidden rounded-xl shadow-lg">
                 <Image
                     src={
-                        `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${slides[currentSlide].image?.data.attributes.url}` ||
-                        "/placeholder.svg"
+                        slide?.image?.data?.attributes?.url
+                            ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${slide.image.data.attributes.url}`
+                            : "/placeholder.svg"
                     }
-                    alt={slides[currentSlide].title}
+                    alt={slide?.title || "Project slide"}
                     fill
                     className="object-cover"
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
                     <h2 className="text-white text-2xl font-bold">
-                        {slides[currentSlide].title}
+                        {slide?.title}
                     </h2>
                     <p className="text-white/90">
-                        {slides[currentSlide].description}
+                        {slide?.description}
                     </p>
                 </div>
             </div>
