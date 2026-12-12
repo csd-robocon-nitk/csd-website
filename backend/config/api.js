@@ -4,7 +4,4 @@ module.exports = {
     maxLimit: 1000,
     withCount: true,
   },
-  documents: {
-    strictParams: false,
-  },
 };
