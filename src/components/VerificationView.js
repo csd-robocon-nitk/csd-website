@@ -36,7 +36,7 @@ export default async function VerificationView({ uid }) {
           const attributes = json.data[0].attributes;
           const peopleAttr = attributes.person?.data?.attributes;
 
-          let statusVal = attributes.status || "active";
+          let statusVal = attributes.verificationStatus || "active";
           statusVal = statusVal.charAt(0).toUpperCase() + statusVal.slice(1).toLowerCase();
 
           const pfpUrl = peopleAttr?.pfp?.data?.attributes?.url;

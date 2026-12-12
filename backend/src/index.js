@@ -25,7 +25,7 @@ module.exports = {
             data: {
               uid: crypto.randomUUID(),
               employeeId,
-              status: 'active',
+              verificationStatus: 'active',
               verified_date: new Date().toISOString().split('T')[0],
               person: result.documentId,
             },

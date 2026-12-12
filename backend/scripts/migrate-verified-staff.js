@@ -101,7 +101,7 @@ async function migrate() {
         body: JSON.stringify({
           data: {
             employeeId,
-            status: 'active',
+            verificationStatus: 'active',
             verified_date: new Date().toISOString().split('T')[0],
             person: person.id,
             publishedAt: new Date().toISOString()
