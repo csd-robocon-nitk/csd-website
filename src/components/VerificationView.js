@@ -36,7 +36,11 @@ export default async function VerificationView({ uid }) {
           const attributes = json.data[0].attributes;
           const peopleAttr = attributes.person?.data?.attributes;
 
+          const verifiedRaw = attributes.verified_date || attributes.verifiedDate || attributes.createdAt;
           let statusVal = attributes.verificationStatus || "active";
+          if (verifiedRaw && new Date(verifiedRaw) < new Date()) {
+            statusVal = "upskilled";
+          }
           statusVal = statusVal.charAt(0).toUpperCase() + statusVal.slice(1).toLowerCase();
 
           const pfpUrl = peopleAttr?.pfp?.data?.attributes?.url;
