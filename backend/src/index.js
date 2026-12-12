@@ -29,7 +29,6 @@ module.exports = {
               verified_date: new Date().toISOString().split('T')[0],
               person: result.documentId,
             },
-            status: 'published',
           });
 
           strapi.log.info(
