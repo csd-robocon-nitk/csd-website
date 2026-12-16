@@ -5,18 +5,19 @@ import Image from "next/image"
 
 export default function TeamSection ({ team }) {
     let team_data = team.map(member => {
+        if (!member || !member.attributes) return null;
         let data = { position: member.attributes.position }
-        if (member.attributes.person.data) {
+        if (member.attributes?.person?.data) {
             data.name = member.attributes.person.data.attributes.name
-            data.image = member.attributes.person.data.attributes.pfp.data
+            data.image = member.attributes.person.data.attributes.pfp?.data
         }
         else {
             data.name = member.attributes.name
-            data.image = member.attributes.image.data
+            data.image = member.image?.data
         }
 
         if (data.image) {
-            data.image_url = process.env.NEXT_PUBLIC_STRAPI_API_URL + data.image.attributes.url
+            data.image_url = process.env.NEXT_PUBLIC_STRAPI_API_URL + data.image?.attributes?.url
         }
         else {
             data.image_url = "/empty.jpg"

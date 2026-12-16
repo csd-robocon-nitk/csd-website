@@ -7,8 +7,10 @@ export default function TestimonialCard({ testimonial, setCardWidth }) {
 	let [ cardRef, { width }] = useMeasure()
 	const [open, setOpen] = useState(false)
 
+	if (!testimonial || !testimonial.attributes) return null
 	let { testimonial: text, photo, name, designation } = testimonial.attributes
-	const imgsrc = photo.data ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${photo.data.attributes.url}` : "/empty.jpg"
+	if (typeof text !== "string" || !name) return null
+	const imgsrc = photo?.data?.attributes?.url ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${photo.data.attributes.url}` : "/empty.jpg"
 
 	useEffect(() => {
 		if (width && setCardWidth) setCardWidth(width)

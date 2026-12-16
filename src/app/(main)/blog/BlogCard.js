@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Calendar, ArrowRight } from "lucide-react"; 
 
 export default function BlogCard({ blog }) {
+  if (!blog || !blog.attributes) return null
   const date = new Date(blog.attributes.publishedDate);
   
   return (
@@ -13,7 +14,7 @@ export default function BlogCard({ blog }) {
           <img
             src={
               process.env.NEXT_PUBLIC_STRAPI_API_URL +
-              blog.attributes.thumbnail.data.attributes.url
+              blog.attributes?.thumbnail?.data?.attributes?.url
             }
             alt={blog.attributes.title || "Blog thumbnail"}
             className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"

@@ -74,14 +74,18 @@ export const Scroll = ({
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
       >
-        {items.map((logo, idx) => (
-          <img
-            key={idx}
-            src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${logo.attributes.logo.data.attributes.url}`}
-            className="h-20 px-2"
-            alt={`logo-${logo}`}
-          />
-        ))}
+        {(items ?? []).map((logo, idx) => {
+          const url = logo?.attributes?.logo?.data?.attributes?.url
+          if (!url) return null
+          return (
+            <img
+              key={idx}
+              src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${url}`}
+              className="h-20 px-2"
+              alt={`logo-${logo}`}
+            />
+          )
+        })}
       </ul>
     </div>
   );

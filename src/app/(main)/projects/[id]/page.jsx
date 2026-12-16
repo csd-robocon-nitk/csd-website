@@ -19,26 +19,52 @@ export default async function ProjectDetail({ params }) {
 		redirect("/projects/SRM")
 	}
 
-	const res = await fetch(
-		`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/api/projects/${id}?populate[cover_image]=true&populate[objectives]=*&populate[slides][populate]=*&populate[key_features]=*&populate[impact][populate]=*&populate[team][populate]=*&populate[external_team][populate]=*&populate[testimonials]=*`,
-		{
-			headers: {
-				Authorization: `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`
-			},
-			cache: "no-cache"
+	let project = {}
+	try {
+		const res = await fetch(
+			`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/api/projects/${id}?populate[cover_image]=true&populate[objectives]=*&populate[slides][populate]=*&populate[key_features]=*&populate[impact][populate]=*&populate[team][populate]=*&populate[external_team][populate]=*&populate[testimonials]=*`,
+			{
+				headers: {
+					Authorization: `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`
+				},
+				cache: "no-cache"
+			}
+		)
+		if (!res.ok) {
+			throw new Error(`Failed to fetch data: ${res.status} ${res.statusText}`)
 		}
-	)
-	let resData = await res.json()
-	let project = resData.data.attributes
+		const resData = await res.json()
+		if (resData?.data?.attributes) {
+			project = resData.data.attributes
+		}
+	} catch (err) {
+		console.error(err)
+	}
+
 	const titleLower = (project.title || "").toLowerCase()
 	if (titleLower.includes("e-mobility")) {
 		redirect("/projects/e-mobility")
 	} else if (titleLower.includes("switched reluctance motor") || titleLower.includes("srm")) {
 		redirect("/projects/SRM")
 	}
-	const { slides, cover_image, full_description, objectives, external_link, title, key_features, impact, team, external_team, testimonials, sub_projects } = project
+	const {
+		slides = [],
+		cover_image = null,
+		full_description,
+		objectives = [],
+		external_link,
+		title,
+		key_features = [],
+		impact,
+		team = { data: [] },
+		external_team = [],
+		testimonials = [],
+		sub_projects,
+	} = project
 
-	const image_url = `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${cover_image?.data.attributes.url}`
+	const image_url = cover_image?.data?.attributes?.url
+		? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${cover_image?.data?.attributes?.url}`
+		: null
 
 	let tab_names = [{ name: "Description", value: "description" }]
 	let tabs = [<Description slides={slides} full_description={full_description} key="description" />]
@@ -53,14 +79,14 @@ export default async function ProjectDetail({ params }) {
 		tabs.push(<Impact impact={impact} key="impact" />)
 	}
 
-	if (team.data.length || external_team.length) {
+	if (team.data?.length || external_team.length) {
 		tab_names.push({ name: "Team", value: "team" })
-		tabs.push(<Team team={team.data} external_team={external_team} key="team" />)
+		tabs.push(<Team team={team.data ?? []} external_team={external_team} key="team" />)
 	}
 
 	if (testimonials.length) {
 		tab_names.push({ name: "Testimonials", value: "testimonials" })
-		tabs.push(<Testimonials testimonials={testimonials} key="testimonials" />)
+		tabs.push(<Testimonials testimonials={testimonials.filter(Boolean)} key="testimonials" />)
 	}
 
 	return (

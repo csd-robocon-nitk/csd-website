@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react' // Import if using lucide-react
 
 function VisitsCard({visit}) {
+  if (!visit || !visit.attributes) return null
   return (
     <Link href={`/visit/${visit.id}`} className="block w-full max-w-md">
       <div className="h-full overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-white to-sky-50 border border-sky-100 hover:border-sky-200">
         <div className="relative overflow-hidden h-48">
           <img 
-            src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}${visit.attributes.Thumbnail.data.attributes.url}`} 
+            src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}${visit.attributes?.Thumbnail?.data?.attributes?.url}`} 
             alt={visit.attributes.Title} 
             className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
           />

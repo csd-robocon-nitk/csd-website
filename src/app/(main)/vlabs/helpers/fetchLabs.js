@@ -9,5 +9,5 @@ export default async function fetchLabs () {
     })
 
     let data = await res.json()
-    return data.data.map(l => l.attributes)
+    return (data?.data ?? []).filter(Boolean).map(l => l.attributes)
 }

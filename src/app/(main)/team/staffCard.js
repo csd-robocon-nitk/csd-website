@@ -12,7 +12,7 @@ function StaffCard({ item }) {
   
   // Handle image path safely
   const imageUrl = item?.attributes?.pfp?.data?.attributes?.url
-    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${item.attributes.pfp.data.attributes.url}`
+    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${item.attributes?.pfp?.data?.attributes?.url}`
     : "/placeholder.svg";
 
   return (

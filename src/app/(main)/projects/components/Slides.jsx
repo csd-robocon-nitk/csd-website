@@ -26,7 +26,7 @@ export default function Slides ({ slides }) {
                 <Image
                     src={
                         slide?.image?.data?.attributes?.url
-                            ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${slide.image.data.attributes.url}`
+                            ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${slide.image?.data?.attributes?.url}`
                             : "/placeholder.svg"
                     }
                     alt={slide?.title || "Project slide"}

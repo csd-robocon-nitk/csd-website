@@ -23,14 +23,14 @@ function HighlightedBlogs({ blogs }) {
       </motion.h1>
       <Carousel className="w-full">
         {blogs.map((blog, index) => {
+          if (!blog || !blog.attributes) return null;
           const date = new Date(blog.attributes.publishedDate);
           return (
             <div className="flex gap-4 w-full rounded overflow-hidden border-2 border-sky-800 bg-sky-100 h-full">
               <Image
                 src={
                   process.env.NEXT_PUBLIC_STRAPI_API_URL +
-                  blog.attributes.thumbnail.data.attributes.formats.thumbnail
-                    .url
+                  blog.attributes?.thumbnail?.data?.attributes?.formats?.thumbnail?.url
                 }
                 className="w-3/5"
                 width={300}

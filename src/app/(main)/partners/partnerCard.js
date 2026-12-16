@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 function PartnerCard({ partner, index }) {
+  if (!partner || !partner.attributes) return null
   return (
     <motion.div
       initial={{ x: "10px", opacity: 0 }}
@@ -17,7 +18,7 @@ function PartnerCard({ partner, index }) {
     >
       <div className="w-full flex justify-center items-center">
         <Image
-          src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${partner.attributes.logo.data.attributes.url}`}
+          src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${partner.attributes?.logo?.data?.attributes?.url}`}
           alt="partner"
           className="max-h-24 w-auto"
           width={200}

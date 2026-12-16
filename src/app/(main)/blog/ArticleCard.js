@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Calendar, ExternalLink } from "lucide-react";
 
 export default function ArticleCard({ article }) {
+  if (!article || !article.attributes) return null
   const date = new Date(article.attributes.PostedOn);
   
   const CardWrapper = ({ children }) => {
@@ -30,7 +31,7 @@ export default function ArticleCard({ article }) {
           <img
             src={
               process.env.NEXT_PUBLIC_STRAPI_API_URL +
-              article.attributes.thumbnail.data.attributes.url
+              article.attributes?.thumbnail?.data?.attributes?.url
             }
             alt={article.attributes.title || "Article thumbnail"}
             className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"

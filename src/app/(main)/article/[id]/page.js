@@ -24,7 +24,10 @@ export default async function articlePage({ params }) {
   }
 
   const article = await res.json();
-  const article_data = article.data;
+  const article_data = article?.data;
+  if (!article_data || !article_data.attributes) {
+    return null;
+  }
 
   const date = new Date(article_data.attributes.PostedOn);
 
@@ -47,7 +50,7 @@ export default async function articlePage({ params }) {
                 className="w-3/4 rounded-lg"
                 src={
                 process.env.NEXT_PUBLIC_STRAPI_API_URL +
-                article_data.attributes.thumbnail.data.attributes.formats.thumbnail.url
+                article_data.attributes?.thumbnail?.data?.attributes?.formats?.thumbnail?.url
                 }
                 alt=""
             />

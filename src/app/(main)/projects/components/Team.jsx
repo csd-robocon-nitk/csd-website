@@ -11,7 +11,7 @@ export default function Team ({ team, external_team }) {
     team.map(member => {
         team_data.push({
             name: member.attributes.name,
-            image_url: member.attributes.pfp.data ? process.env.NEXT_PUBLIC_STRAPI_API_URL + member.attributes.pfp.data.attributes.url : "/empty.jpg",
+            image_url: member.attributes?.pfp?.data ? process.env.NEXT_PUBLIC_STRAPI_API_URL + member.attributes.pfp.data.attributes.url : "/empty.jpg",
             designation: member.attributes.Designation
         })
     })
@@ -19,7 +19,7 @@ export default function Team ({ team, external_team }) {
     external_team.map(member => {
         team_data.push({
             name: member.name,
-            image_url: member.image.data ? process.env.NEXT_PUBLIC_STRAPI_API_URL + member.image.data.attributes.url : "/empty.jpg",
+            image_url: member.image?.data ? process.env.NEXT_PUBLIC_STRAPI_API_URL + member.image.data.attributes.url : "/empty.jpg",
             designation: member.designation
         })
     })

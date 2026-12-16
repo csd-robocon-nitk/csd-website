@@ -12,46 +12,21 @@ export default function AboutSection({ images }) {
 				<div className="flex flex-col items-center gap-24 shrink-0 md:translate-x-[75px]">
 
 					<div className="flex xl:gap-6 gap-3 -mt-10 md:px-0 px-3">
-
-						<Parallax speed={-5}>
-							<Image
-								className="xl:w-[200px] w-[150px] rounded-lg"
-								src={
-									process.env.NEXT_PUBLIC_STRAPI_API_URL +
-									images?.left.data.attributes.url
-								}
-								width={images?.left.data.attributes.width}
-								height={images?.left.data.attributes.height}
-								alt=""
-							/>
-						</Parallax>
-
-						<Parallax speed={2}>
-							<Image
-								className="xl:w-[200px] w-[150px] rounded-lg"
-								src={
-									process.env.NEXT_PUBLIC_STRAPI_API_URL +
-									images?.centre.data.attributes.url
-								}
-								width={images?.centre.data.attributes.width}
-								height={images?.centre.data.attributes.height}
-								alt=""
-							/>
-						</Parallax>
-
-						<Parallax speed={-5}>
-							<Image
-								className="xl:w-[200px] w-[150px] rounded-lg"
-								src={
-									process.env.NEXT_PUBLIC_STRAPI_API_URL +
-									images?.right.data.attributes.url
-								}
-								width={images?.right.data.attributes.width}
-								height={images?.right.data.attributes.height}
-								alt=""
-							/>
-						</Parallax>
-
+						{["left", "centre", "right"].map((key, i) => {
+							const image = images?.[key]?.data?.attributes;
+							if (!image || !image.url) return null;
+							return (
+								<Parallax key={key} speed={i === 1 ? 2 : -5}>
+									<Image
+										className="xl:w-[200px] w-[150px] rounded-lg"
+										src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}${image.url}`}
+										width={image.width}
+										height={image.height}
+										alt=""
+									/>
+								</Parallax>
+							);
+						})}
 					</div>
 
 					<a

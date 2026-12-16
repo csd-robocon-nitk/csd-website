@@ -5,6 +5,7 @@ import Modal from './Modal';
 import { ChevronRight } from 'lucide-react';
 
 export default function PeopleCard({item}) {
+  if (!item || !item.attributes) return null
   const [isOpen, setIsOpen] = useState(false);
   const [imageError, setImageError] = useState(false);
 
@@ -13,7 +14,7 @@ export default function PeopleCard({item}) {
   };
 
   const imageUrl = item?.attributes?.pfp?.data?.attributes?.url 
-    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${item.attributes.pfp.data.attributes.url}`
+    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${item.attributes?.pfp?.data?.attributes?.url}`
     : "/placeholder.svg";
 
   return (

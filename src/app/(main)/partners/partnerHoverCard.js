@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 function PartnerHoverCard({ partner, index }) {
+  if (!partner || !partner.attributes) return null
   return (
     <Link
       href={partner.attributes.link}
@@ -34,7 +35,7 @@ function PartnerHoverCard({ partner, index }) {
             >
               <div className="flex flex-col gap-2 items-center">
                 <Image
-                  src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${partner.attributes.logo.data.attributes.url}`}
+                  src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}/${partner.attributes?.logo?.data?.attributes?.url}`}
                   alt={partner.attributes.name}
                   className="max-h-24 w-auto"
                   width={200}

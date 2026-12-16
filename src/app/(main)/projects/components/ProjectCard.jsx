@@ -6,6 +6,7 @@ import Image from "next/image"
 import { getProjectRoute } from "./getProjectRoute"
 
 function ProjectCard({ project }) {
+	if (!project || !project.attributes) return null
 	const { title, short_description, cover_image } = project.attributes
 
 	const [expanded, setExpanded] = useState(false)
@@ -15,7 +16,7 @@ function ProjectCard({ project }) {
 			
 			<div className="relative h-56 w-full flex-shrink-0">
 				<Image
-					src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}${cover_image.data.attributes.url}`}
+					src={`${process.env.NEXT_PUBLIC_STRAPI_API_URL}${cover_image?.data?.attributes?.url}`}
 					alt={title}
 					fill
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

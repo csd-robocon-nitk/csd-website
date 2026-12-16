@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react"
 import PublicationTypeBadge from "./PublicationTypeBadge"
 
 export default function PublicationCard ({ publication }) {
+    if (!publication || !publication.attributes) return null
     let { title, author_name, domain, type, journal, year, doi } = publication.attributes
     return (
         <a 

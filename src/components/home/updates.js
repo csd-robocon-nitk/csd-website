@@ -20,7 +20,7 @@ export default async function UpdatesSection() {
   }
 
   const updates = await res.json();
-  const updates_data = updates.data;
+  const updates_data = (Array.isArray(updates?.data) ? updates.data : []).filter(Boolean);
 
   return (
     <div className="w-full lg:px-60 px-10 flex flex-col items-center">

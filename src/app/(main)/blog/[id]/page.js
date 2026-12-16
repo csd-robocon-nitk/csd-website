@@ -35,7 +35,10 @@ export default async function BlogPage({ params }) {
   }
 
   const blog = await res.json();
-  const blog_data = blog.data;
+  const blog_data = blog?.data;
+  if (!blog_data || !blog_data.attributes) {
+    return null;
+  }
 
   const date = new Date(blog_data.attributes.publishedDate);
   const readingTimeMinutes = getReadingTime(blog_data.attributes.blog);
@@ -47,8 +50,8 @@ export default async function BlogPage({ params }) {
     year: 'numeric'
   });
 
-  const imageUrl = blog_data.attributes.thumbnail.data 
-    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${blog_data.attributes.thumbnail.data.attributes.url}`
+  const imageUrl = blog_data.attributes?.thumbnail?.data?.attributes?.url
+    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${blog_data.attributes?.thumbnail?.data?.attributes?.url}`
     : "/placeholder-image.jpg";
 
   return (

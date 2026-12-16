@@ -64,7 +64,7 @@ function Modal({ isOpen, setIsOpen, data }) {
   const areasOfInterest = data?.attributes?.areasOfInterest?.split("\n").filter(Boolean) || [];
   
   const imageUrl = data?.attributes?.pfp?.data?.attributes?.url 
-    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${data.attributes.pfp.data.attributes.url}`
+    ? `${process.env.NEXT_PUBLIC_STRAPI_API_URL}${data.attributes?.pfp?.data?.attributes?.url}`
     : "/placeholder.svg";
 
   return (

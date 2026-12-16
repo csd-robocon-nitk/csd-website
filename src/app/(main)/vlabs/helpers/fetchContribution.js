@@ -9,7 +9,7 @@ export default async function fetchContribution () {
     })
 
     let data = await res.json()
-    let numbers = data.data.attributes
+    let numbers = data?.data?.attributes
 
     // let contribution = [
     //     { number: numbers.labs_developed, label: 'Labs Developed' },

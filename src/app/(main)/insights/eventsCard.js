@@ -2,6 +2,7 @@ import React from 'react'
 import { Clock, Calendar } from 'lucide-react'
 
 export default function EventsCard({event}) {
+  if (!event || !event.attributes) return null
 
    const startDateTime = new Date(event.attributes.start)
    const endDateTime = new Date(event.attributes.end) 
@@ -11,7 +12,7 @@ export default function EventsCard({event}) {
       <img
         src={
           process.env.NEXT_PUBLIC_STRAPI_API_URL +
-          event.attributes.media.data.attributes.formats.thumbnail.url
+          event.attributes?.media?.data?.attributes?.formats?.thumbnail?.url
         }
         alt="Image"
         className='rounded-lg'

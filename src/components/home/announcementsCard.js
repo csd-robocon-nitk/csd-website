@@ -20,10 +20,11 @@ export default async function getAnnouncements(){
 		throw new Error(`Failed to fetch data: ${res.status} ${res.statusText}`)
 	}
     const { data } = await res.json()
-    
-    const announcements = data.map(({ id, attributes }) => ({
+
+    const list = (Array.isArray(data?.data) ? data.data : []).filter(Boolean)
+    const announcements = list.map(({ id, attributes }) => ({
     id,
-    ...attributes,
+    ...(attributes || {}),
   }));
 
   return (announcements);

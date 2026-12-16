@@ -9,7 +9,7 @@ export default async function fetchOutreach () {
     })
 
     let data = await res.json()
-    let outreach = data.data.attributes
+    let outreach = data?.data?.attributes
 
     return outreach
 }

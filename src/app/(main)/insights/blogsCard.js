@@ -1,13 +1,14 @@
 import React from "react";
 
 function BlogsCard({ blog }) {
+  if (!blog || !blog.attributes) return null
   const date = new Date(blog.attributes.publishedDate);
   return (
     <div className="overflow-hidden w-full relative hover:scale-[1.05] transition-all duration-[300] cursor-pointer rounded border-2 border-gray-500 flex flex-col bg-sky-100">
       <img
         src={
           process.env.NEXT_PUBLIC_STRAPI_API_URL +
-          blog.attributes.thumbnail.data.attributes.formats.thumbnail.url
+          blog.attributes?.thumbnail?.data?.attributes?.formats?.thumbnail?.url
         }
         alt="Image"
         className="w-full h-auto object-cover"
