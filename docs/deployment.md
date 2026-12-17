@@ -61,7 +61,7 @@ The repository is cloned later in this doc, so git must be installed.
 sudo apt install git
 ```
 
-### Configure the firewall (if the container has one)
+### Configure the firewall (if the container has one) - IGNORE THIS USUALLY DONE BY CCC
 The container must allow SSH (port 22) and HTTP/HTTPS (ports 80 and 443) for the deployment to be reachable.
 Check whether a firewall is enabled:
 ```bash
