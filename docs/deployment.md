@@ -3,6 +3,43 @@
 This doc details the steps to be followed to deploy the CSD Website in its current stack (frontend - NextJS, backend - Strapi CMS, database - PostgreSQL) on a container provided by CCC.
 Let the username on the container be `csduser` and the domain name be `csd.nitk.ac.in`.
 
+## Environment files
+
+The frontend and the backend each have their own `.env` file (both are gitignored). Example templates are provided at `root/.env.example` (frontend) and `backend/.env.example` (backend).
+
+Frontend `.env` (see `root/.env.example`):
+```
+NEXT_PUBLIC_STRAPI_API_URL=http://localhost:1337
+NEXT_PUBLIC_TOKEN=<Strapi API token>
+```
+
+Backend `.env` (see `backend/.env.example`, plus the database/URL settings from the setup steps):
+```
+HOST=0.0.0.0
+PORT=1337
+APP_KEYS="..."
+API_TOKEN_SALT=...
+ADMIN_JWT_SECRET=...
+TRANSFER_TOKEN_SALT=...
+JWT_SECRET=...
+DATABASE_URL=postgresql://postgres:<password>@localhost:5432/csdstrapidb
+DATABASE_CLIENT=postgres
+URL=https://csd.nitk.ac.in/strapi
+```
+
+### Changing the Strapi URL
+
+Set `NEXT_PUBLIC_STRAPI_API_URL` in the frontend `.env` and `URL` in the backend `.env` to the Strapi base URL (for the deployed site: `https://csd.nitk.ac.in/strapi`).
+
+### API token
+
+`NEXT_PUBLIC_TOKEN` must contain a custom (restricted) API token, not a full-access token. Create it in the Strapi admin (Settings > API Tokens) bound to a custom role with only the permissions the frontend needs:
+
+- `find` and `findOne` on the read collections: events, visits, blogs, articles, projects, images, research-publications, sponsors, peoples, milestones, vlabs-contribution, vlabs-lab-developed, vlabs-teams, vlabs-outreach, home-page-about-us, updates, testimonials, home-page-announcements, verified-staffs.
+- `create` on contacts (the contact form posts to `/api/contacts`).
+
+No `update` or `delete` permissions are needed.
+
 ## Connect to and setup the container
 ### Connect to the container via SSH
 Run the command when connected to the internal NITK network.
